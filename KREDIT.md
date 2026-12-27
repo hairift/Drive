@@ -1,6 +1,6 @@
-# Kredit RetroDrive GT 99
+# Kredit Drive
 
-Kode adaptasi RetroDrive 3.0.0 dirilis dengan GNU GPL versi 2 atau lebih baru. Lihat LICENSE dan [kode sumber versi ini](https://github.com/hairift/RetroDrive/archive/refs/tags/v3.0.0.zip). Unduh arsip sumber untuk memperoleh kode, bahan model dan skrip konversi. Lisensi asli tiap aset tetap berlaku.
+Kode adaptasi Drive 0.1.0 dirilis dengan GNU GPL versi 2 atau lebih baru. Lihat LICENSE dan [kode sumber versi ini](https://github.com/hairift/Drive/archive/refs/tags/v0.1.0.zip). Unduh arsip sumber untuk memperoleh kode, bahan model dan skrip konversi. Lisensi asli tiap aset tetap berlaku.
 
 ## Dasar permainan
 
@@ -19,7 +19,12 @@ Dibuat dengan [RemObjects Pascal Script](https://github.com/remobjects/pascalscr
 - Panorama dan permukaan [Poly Haven, CC0](https://polyhaven.com/license). [Kloofendal 48d](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), [Venice Sunset](https://polyhaven.com/a/venice_sunset), [Kloppenheim 06](https://polyhaven.com/a/kloppenheim_06_puresky), [Sunflowers](https://polyhaven.com/a/sunflowers_puresky), [Asphalt 02](https://polyhaven.com/a/asphalt_02), [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock) dan [Rocky Terrain 02](https://polyhaven.com/a/rocky_terrain_02).
 - [Horse Chestnut Tree](https://opengameart.org/content/horse-chestnut-tree) dan [Purple Leaf Plum Tree](https://opengameart.org/content/purple-leaf-plum-tree) oleh Onsemeliot, opsi CC0.
 - [Pixel Sprinter](https://opengameart.org/content/pixel-sprinter) oleh Zane Little Music dan [Cool Highway Remake](https://opengameart.org/content/cool-highway-remake) oleh MintoDog, CC0.
-- [Racing Car Engine Sound Loops](https://opengameart.org/content/racing-car-engine-sound-loops) oleh domasx2, CC0. Sampel loop_2_0.wav dikonversi menjadi PCM mono 44.100 Hz 16 bit.
+- [Racing Car Engine Sound Loops](https://opengameart.org/content/racing-car-engine-sound-loops) oleh domasx2, CC0. Sampel loop_2_0.wav dan loop_4_0.wav untuk mesin pemain dan lawan.
+- [Free Crowd Cheering Sounds](https://opengameart.org/content/free-crowd-cheering-sounds) oleh Gregor Quendel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rekaman 03 Strong Cheering I dipotong, disaring dan diberi transisi volume.
+- [Car Tire Squeal Skid Loop](https://opengameart.org/content/car-tire-squeal-skid-loop) oleh audible-edge (Tom Haigh), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [Crash Collision](https://opengameart.org/content/crash-collision) oleh qubodup serta [Metal Impact Sounds](https://opengameart.org/content/metal-impact-sounds) oleh BMacZero, CC0. Sampel qubodup-crash, thud2 dan thud3 dipakai untuk kontak bodi, pergantian gigi dan pagar.
+
+Ketujuh efek diubah menjadi PCM mono 44.100 Hz 16 bit. Pemutar mengubah laju, volume dan posisi stereo saat bermain.
 
 ## Pustaka dan huruf
 

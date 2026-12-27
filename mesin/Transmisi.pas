@@ -1,6 +1,6 @@
 unit Transmisi;
 {$IFDEF FPC}{$mode delphiunicode}{$ENDIF}
-{ Adaptasi Speed/speed_cars.pas dan speed_race.pas, diubah untuk RetroDrive 2026.
+{ Adaptasi Speed/speed_cars.pas dan speed_race.pas, diubah untuk Drive 2026.
   Copyright (C) 1995 Noriaworks, 1993-1996 id Software, Inc.
   Copyright (C) 2004-2022 Jim Valavanis. GPL-2.0-or-later, lihat LICENSE. }
 interface

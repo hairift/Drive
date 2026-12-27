@@ -1,7 +1,7 @@
 unit Menu;
 {$IFDEF FPC}{$mode delphiunicode}{$ENDIF}
 interface
-uses SysUtils, Classes, IniFiles, Math, Sarana, Perlombaan, Transmisi, Skenario;
+uses Windows, Suara, SysUtils, Classes, IniFiles, Math, Sarana, Perlombaan, Transmisi, Skenario;
 type THalaman=(beranda,garasi,persiapan,pilihan,kendali,rekor,balapan,jeda,hasil);
 var
   halaman:THalaman;
@@ -31,7 +31,7 @@ function namaTombol(k:integer):string;
 begin Result:=string(SDL_GetScancodeName(k)) end;
 
 procedure bacaProfil;
-var i,j,p:integer; teks:UTF8String; s:string; f:TFileStream;
+var i,j,p:integer; teks:UTF8String; s,lama:string; f:TFileStream;
 begin
   f:=TFileStream.Create('data/bahasa.txt',fmOpenRead or fmShareDenyNone);
   try SetLength(teks,f.Size);f.ReadBuffer(teks[1],f.Size) finally f.Free end;
@@ -42,9 +42,12 @@ begin
     p:=pos('|',s);if p<2 then raise Exception.Create('Bahasa tidak lengkap');
     kamus[i,j]:=copy(s,1,p-1);delete(s,1,p);
   end;
-  direktori:=GetEnvironmentVariable('LOCALAPPDATA')+'\RetroDrive\GT99\';
+  lama:=SysUtils.GetEnvironmentVariable('LOCALAPPDATA')+'\RetroDrive\GT99\profil.ini';
+  direktori:=SysUtils.GetEnvironmentVariable('LOCALAPPDATA')+'\Drive\';
   if uji then direktori:=GetCurrentDir+'\uji\';
   ForceDirectories(direktori);
+  if not uji and FileExists(lama) and not FileExists(direktori+'profil.ini') then
+    CopyFileW(PWideChar(lama),PWideChar(direktori+'profil.ini'),true);
   profil:=TIniFile.Create(direktori+'profil.ini');
   with profil do begin
     bahasa:=EnsureRange(ReadInteger('opsi','bahasa',0),0,14);
@@ -102,7 +105,7 @@ procedure pindah(h:THalaman);
 begin
   halaman:=h;baris:=0;kolom:=0;halamanHasil:=0;
   menunggu:=false;mengetik:=false;konsol:=false;petaBesar:=false;
-  lihatBelakang:=false;putaranSuara:=0;
+  lihatBelakang:=false;hening;
   if h in [balapan,jeda] then lagu(1) else lagu(0);
 end;
 
@@ -121,8 +124,7 @@ begin
   simulasi(ord(tahan[tombol[3]] or tahan[79])-ord(tahan[tombol[2]] or tahan[80]),
     tahan[tombol[0]] or tahan[82],tahan[tombol[1]] or tahan[81],tahan[tombol[4]]);
   if (sebelum>0) and (hitung mod 35=0) then bunyi(550+ord(hitung=0)*450);
-  putaranSuara:=max(900,tim[0].mesin.rpm);
-  if tabrak=12 then bunyi(90);
+  suaraLomba(tahan[tombol[0]] or tahan[82] or otomatisUji,tahan[tombol[1]] or tahan[81]);
   if selesai then begin
     with tim[0] do if (catatan[aturan.seri]<0) or (terbaik<catatan[aturan.seri]) then
       catatan[aturan.seri]:=terbaik;
@@ -174,7 +176,7 @@ begin
   if k=69 then begin potret:=true;exit end;
   if halaman=balapan then begin
     if batal then pindah(jeda)
-    else if k=53 then begin konsol:=true;masukan:='';balasan:='PETA   KAMERA   FPS   ULANG   MENU   KELUAR' end
+    else if k=53 then begin konsol:=true;hening;masukan:='';balasan:='PETA   KAMERA   FPS   ULANG   MENU   KELUAR' end
     else if k=tombol[7] then kamera:=(kamera+1) mod 3
     else if k=tombol[8] then petaBesar:=not petaBesar
     else if aturan.manual then begin

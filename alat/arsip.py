@@ -64,7 +64,7 @@ for i,nama in enumerate(['pohon','plum']):
     piksel=check_output(['ffmpeg','-loglevel','error','-i',str(berkas),'-vf','scale=512:512,vflip',
                         '-pix_fmt','rgba','-f','rawvideo','-'])
     entri['POHON'+str(i)]=pack('<ii',512,512)+piksel
-with open('data/retro.wad','wb') as arsip:
+with open('data/drive.wad','wb') as arsip:
     arsip.write(bytes(12))
     indeks=bytearray()
     for nama,isi in entri.items():

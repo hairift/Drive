@@ -3,7 +3,7 @@ unit Sarana;
 interface
 uses Windows, SysUtils, Classes, Math, {$IFDEF FPC}GL{$ELSE}OpenGL{$ENDIF};
 const
-  sdl='SDL2.dll'; suara='SDL2_mixer.dll'; huruf='SDL2_ttf.dll';
+  sdl='SDL2.dll'; pustakaSuara='SDL2_mixer.dll'; huruf='SDL2_ttf.dll';
   kapur=$FFFDEB; arang=$070C13; kuning=$FFCC28; jingga=$FC4122; perak=$ADBBC6; es=$79E8FF;
 type
   TAcara=packed record
@@ -40,30 +40,28 @@ function TTF_OpenFont(nama:PAnsiChar;uk:integer):pointer;cdecl;external huruf;
 function TTF_RenderUTF8_Blended(f:pointer;s:PAnsiChar;warna:cardinal):PPermukaan;cdecl;external huruf;
 procedure TTF_CloseFont(f:pointer);cdecl;external huruf;
 procedure TTF_Quit;cdecl;external huruf;
-function Mix_OpenAudio(hz:integer;format:word;saluran,sampel:integer):integer;cdecl;external suara;
-function Mix_LoadMUS(nama:PAnsiChar):pointer;cdecl;external suara;
-function Mix_PlayMusic(p:pointer;ulang:integer):integer;cdecl;external suara;
-function Mix_VolumeMusic(v:integer):integer;cdecl;external suara;
-function Mix_PlayingMusic:integer;cdecl;external suara;
-function Mix_HaltMusic:integer;cdecl;external suara;
-procedure Mix_FreeMusic(p:pointer);cdecl;external suara;
-procedure Mix_CloseAudio;cdecl;external suara;
-procedure Mix_SetPostMix(f,p:pointer);cdecl;external suara;
+function Mix_OpenAudio(hz:integer;format:word;saluran,sampel:integer):integer;cdecl;external pustakaSuara;
+function Mix_LoadMUS(nama:PAnsiChar):pointer;cdecl;external pustakaSuara;
+function Mix_PlayMusic(p:pointer;ulang:integer):integer;cdecl;external pustakaSuara;
+function Mix_VolumeMusic(v:integer):integer;cdecl;external pustakaSuara;
+function Mix_PlayingMusic:integer;cdecl;external pustakaSuara;
+function Mix_HaltMusic:integer;cdecl;external pustakaSuara;
+procedure Mix_FreeMusic(p:pointer);cdecl;external pustakaSuara;
+procedure Mix_CloseAudio;cdecl;external pustakaSuara;
+procedure Mix_SetPostMix(f,p:pointer);cdecl;external pustakaSuara;
 var
   jendela:pointer;
   bahasa:integer;
   direktori:string;
   layarPenuh,tanpaBatas:boolean;
   resolusi:integer;
-  musik,efek:integer;
-  putaranSuara,nada,sisaNada:integer;
+  musik:integer;
   lebarLayar,tinggiLayar,kiriLayar,atasLayar:integer;
   uji:boolean;
 procedure hidup;
 procedure mati;
 procedure aturLayar;
-procedure bunyi(hz:integer);
-function ujiMesin:boolean;
+
 procedure lagu(n:integer);
 procedure mulaiGambar;
 procedure datar;
@@ -72,6 +70,7 @@ procedure kotak(x,y,l,t:single;w:cardinal;alfa:byte=255);
 procedure tulis(x,y,uk:integer;const s:string;w:cardinal=kapur;rata:integer=0;maks:integer=790;tipe:integer=0);
 procedure foto(const nama:string);
 implementation
+uses Suara;
 type
   TCap=record isi:string; ukuran,gaya,l,t:integer; id:cardinal end;
 var
@@ -80,56 +79,15 @@ var
   cap:array[0..255] of TCap;
   siap:boolean;
   trek:pointer;
-  contoh:array of SmallInt;
-  fase,laju,kuat:double;
   kanal:integer=-1;
 const berkas:array[0..4] of AnsiString=('barlowcondensed','blackopsone','sc','jp','kr');
-
-procedure campur(data:pointer; aliran:PSmallInt; jumlah:integer);cdecl;
-var i,v,j:integer; rpm:integer;
-begin
-  rpm:=putaranSuara;
-  for i:=1 to jumlah div 4 do begin
-    v:=0;
-    { Haluskan perubahan saat pindah gigi dan saat keluar lintasan. }
-    kuat:=kuat+(ord(rpm>0)*0.14-kuat)*0.003;
-    if kuat>0.00001 then begin
-      laju:=laju+(0.45+rpm/7300-laju)*0.001;
-      fase:=fase+laju;
-      if fase>=High(contoh) then fase:=fase-High(contoh);
-      j:=trunc(fase);
-      v:=round(kuat*(contoh[j]+(contoh[j+1]-contoh[j])*(fase-j)));
-    end;
-    if sisaNada>0 then begin
-      inc(v,round(2800*sin(nada*sisaNada*2*pi/44100)*min(1.0,sisaNada/400)));
-      dec(sisaNada);
-    end;
-    v:=v*efek div 10;
-    aliran^:=EnsureRange(aliran^+v,-32768,32767); inc(aliran);
-    aliran^:=EnsureRange(aliran^+v,-32768,32767); inc(aliran);
-  end;
-end;
-
-procedure bunyi(hz:integer);
-begin nada:=hz; sisaNada:=3500 end;
-
-function ujiMesin:boolean;
-var hasil:array[0..4095] of SmallInt; i,volume:integer;
-begin
-  FillChar(hasil,sizeof(hasil),0);
-  volume:=efek; efek:=10; putaranSuara:=5000; sisaNada:=0;
-  campur(nil,@hasil[0],sizeof(hasil));
-  efek:=volume; putaranSuara:=0;
-  Result:=false;
-  for i:=0 to High(hasil) do if abs(hasil[i])>100 then exit(true);
-end;
 
 procedure lagu(n:integer);
 const jalur:array[0..1] of AnsiString=('data/paddock.ogg','data/lintasan.ogg');
 var nama:AnsiString;
 begin
   if not siap then exit;
-  if uji then Mix_VolumeMusic(0) else Mix_VolumeMusic(musik*8);
+  if uji then Mix_VolumeMusic(0) else Mix_VolumeMusic(musik*6);
   if n=kanal then exit;
   Mix_HaltMusic;
   if trek<>nil then Mix_FreeMusic(trek);
@@ -156,18 +114,13 @@ var mode:cardinal;
 begin
   if SDL_Init($20)<>0 then raise Exception.Create(string(SDL_GetError));
   mode:=$22; if uji then mode:=$A;
-  jendela:=SDL_CreateWindow('RetroDrive  /  GT 99',$2FFF0000,$2FFF0000,800,600,mode);
+  jendela:=SDL_CreateWindow('Drive',$2FFF0000,$2FFF0000,800,600,mode);
   if jendela=nil then raise Exception.Create(string(SDL_GetError));
   konteks:=SDL_GL_CreateContext(jendela);
   if konteks=nil then raise Exception.Create(string(SDL_GetError));
   if TTF_Init<>0 then raise Exception.Create(string(SDL_GetError));
   SDL_ShowCursor(0); aturLayar;
-  with TFileStream.Create('data/mesin.pcm',fmOpenRead or fmShareDenyWrite) do
-  try
-    if (Size<1024) or (Size>4410000) then raise Exception.Create('Sampel mesin rusak');
-    SetLength(contoh,Size div 2+1);
-    ReadBuffer(contoh[0],High(contoh)*2);contoh[High(contoh)]:=contoh[0];
-  finally Free end;
+  muatSuara;
   siap:=Mix_OpenAudio(44100,$8010,2,1024)=0;
   if siap and not uji then Mix_SetPostMix(@campur,nil);
   glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);

@@ -1,5 +1,5 @@
 procedure periksa;
-var i,j,k,banyak:integer; laporan:TStringList; acara:TAcara;
+var i,j,k,banyak:integer; sumber:TSumber; laporan:TStringList; acara:TAcara;
   procedure cek(benar:boolean;const pesan:string);
   begin
     if not benar then raise Exception.Create('Gagal: '+pesan);
@@ -11,7 +11,8 @@ begin
   laporan:=TStringList.Create;
   try
     banyak:=0; RandSeed:=1999;
-    cek(ujiMesin,'Sampel mesin pada 5000 RPM');
+    for sumber:=motor to gigi do
+      cek(ujiSuara(sumber),'Kanal stereo '+IntToStr(ord(sumber)+1));
     bahasa:=3;cek(ord(kata(0)[1])=$65E5,'Unicode Jepang');
     bahasa:=2;cek(ord(kata(0)[1])=$7B80,'Unicode Mandarin');
     bahasa:=4;cek(ord(kata(0)[1])=$0420,'Unicode Rusia');
@@ -76,16 +77,30 @@ begin
     tangkap('kendali');pindah(pilihan);
     for i:=0 to 14 do begin bahasa:=i;tangkap('opsi'+IntToStr(i)) end;
     bahasa:=0;pindah(rekor);tangkap('rekor');
+    aturan.mode:=1;aturan.seri:=0;siapkanGrid(true);hitung:=0;
+    tim[0].jarak:=tim[1].jarak-3;tim[0].sisi:=tim[1].sisi-1;
+    tim[0].mesin.kecepatan:=90*skala;
+    simulasi(0,false,false,false);
+    cek((dayaBentur>0.5) and not kenaPagar,'Benturan dengan lawan');
+    cek(arahBentur>0,'Lawan di sisi kanan');
+    aturan.mode:=2;siapkanGrid(true);hitung:=0;
+    tim[0].sisi:=-30;tim[0].mesin.kecepatan:=110*skala;
+    simulasi(0,false,false,false);
+    cek(kenaPagar and (arahBentur<0) and (dayaBentur>0),'Pagar kiri');
+    simulasi(0,false,false,false);
+    cek(dayaBentur=0,'Redam benturan beruntun');
     laporan.Add(IntToStr(banyak)+' pemeriksaan berhasil');
     laporan.SaveToFile(direktori+'hasil.txt');
   finally laporan.Free end;
 end;
 
 procedure rekam;
-var i,j,k,nomor:integer;
+var i,j,k,nomor:integer; audio:TFileStream;
 begin
   RandSeed:=1999;nomor:=0;aturan.tingkat:=2;
   ForceDirectories(direktori+'video');
+  audio:=TFileStream.Create(direktori+'balap.pcm',fmCreate);
+  try
   for j:=0 to 2 do begin
     aturan.seri:=j;aturan.mobil:=j;aturan.cat:=0;
     aturan.mode:=1;aturan.manual:=false;siapkanGrid(true);pindah(balapan);
@@ -96,8 +111,10 @@ begin
       tahan[tombol[3]]:=(i>39) and (i<55);
       tahan[tombol[2]]:=(i>99) and (i<110);
       detakLomba;
+      rekamSuara(audio);
       gambar;foto(direktori+'video/'+Format('%.4d',[nomor])+'.bmp');
       inc(nomor);
     end;
   end;
+  finally audio.Free end;
 end;

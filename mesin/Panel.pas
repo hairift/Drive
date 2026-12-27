@@ -1,7 +1,7 @@
 unit Panel;
 {$IFDEF FPC}{$mode delphiunicode}{$ENDIF}
 interface
-uses SysUtils,Math,{$IFDEF FPC}GL{$ELSE}OpenGL{$ENDIF},Sarana,Arsip,Transmisi,Perlombaan,Lintasan,Menu;
+uses SysUtils,Math,{$IFDEF FPC}GL{$ELSE}OpenGL{$ENDIF},Sarana,Suara,Arsip,Transmisi,Perlombaan,Lintasan,Menu;
 procedure gambar;
 implementation
 procedure kotakBalap(x,y,l,t:integer;w:cardinal;alfa:byte=255);
@@ -35,7 +35,7 @@ begin
   for i:=0 to 120 do kotak(0,5*i,800,1,$223456);
   kotak(0,0,800,79,arang);kotak(0,79,800,4,jingga);
   bendera(29,22,12,5);tulis(107,36,39,judul,kapur,0,445);
-  tulis(770,40,26,'RETRODRIVE',kuning,2,210,1);
+  tulis(770,40,26,'DRIVE',kuning,2,210,1);
 end;
 
 procedure petunjuk;
@@ -50,20 +50,21 @@ var i:integer;
 begin
   putarMobil(0,0,143+5*sin(SDL_GetTicks*0.00034),true);
   kotak(0,0,800,14,arang);
-  kotakBalap(-60,38,750,97,$0C1835,237);
-  kotakBalap(-70,135,724,8,jingga);
-  kotakBalap(-74,145,687,4,kuning);
-  tulis(31,91,87,'RETRODRIVE',$344C85,0,606,1);
-  tulis(28,84,87,'RETRODRIVE',kapur,0,606,1);
-  kotakBalap(639,60,126,55,jingga);
-  tulis(711,86,38,'GT 99',kapur,1,115,1);
+  kotakBalap(-60,38,491,97,$0C1835,237);
+  kotakBalap(-70,135,493,8,jingga);
+  kotakBalap(-74,145,456,4,kuning);
+  tulis(31,91,87,'DRIVE',$344C85,0,606,1);
+  tulis(28,84,87,'DRIVE',kapur,0,606,1);
+  kotakBalap(346,56,17,60,jingga);
+  kotakBalap(371,56,17,60,kuning);
+  kotakBalap(396,56,17,60,kapur);
   for i:=0 to 320 do kotak(i,158,1,386,arang,round((1-i/320)*233));
   for i:=0 to 5 do barisMenu(i,26,213+i*45,246,kata(i+1));
   if adaSimpanan then barisMenu(6,26,483,246,kata(48));
   kotak(0,544,800,56,arang);kotak(0,541,800,3,jingga);
   bendera(33,559,8,6);
   tulis(104,570,22,'ENTER   '+kata(29),kuning);
-  tulis(765,570,21,aturan.nama+'   /   3.0.0',perak,2);
+  tulis(765,570,21,aturan.nama+'   /   0.1.0',perak,2);
 end;
 
 procedure garasiGT;
@@ -206,7 +207,7 @@ begin
   end;
   if konsol then begin
     kotak(0,0,800,162,arang,242);
-    tulis(25,36,25,'RetroDrive  /  PascalScript',kuning);
+    tulis(25,36,25,'Drive  /  PascalScript',kuning);
     tulis(25,82,23,balasan);tulis(25,129,25,'> '+masukan+'_',es);
   end;
 end;

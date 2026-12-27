@@ -1,6 +1,6 @@
-RETRODRIVE GT 99    /    3.0.0    /    WINDOWS
+DRIVE    /    0.1.0    /    WINDOWS
 
-Ekstrak seluruh ZIP ke satu folder. Buka RetroDrive.exe.
+Ekstrak seluruh ZIP ke satu folder. Buka Drive.exe.
 Biarkan folder data dan keempat DLL di sebelah program.
 Game berjalan luring dengan pengandar grafis yang mendukung OpenGL.
 
@@ -24,11 +24,15 @@ Pilih Pengaturan lalu Kontrol untuk mengganti tombol. Pada layar hasil,
 tekan kiri atau kanan untuk berpindah halaman. Kejuaraan disimpan setelah
 setiap seri selesai. Pilih Lanjutkan kejuaraan di menu utama.
 
+SUARA
+Sesuaikan Musik dan Efek suara di Pengaturan. Dengan headphone stereo,
+posisi lawan dan arah benturan terdengar dari kiri atau kanan.
+
 PROFIL
-Ketik %LOCALAPPDATA%\RetroDrive\GT99 di bilah alamat File Explorer.
+Ketik %LOCALAPPDATA%\Drive di bilah alamat File Explorer.
 Di sana ada profil.ini dan gambar BMP dari F12. Sebelum menyetel ulang,
 tutup game dan ubah nama profil.ini menjadi profil-lama.ini.
 
-Kode dan panduan lengkap di https://github.com/hairift/RetroDrive/tree/v3.0.0
+Kode dan panduan lengkap di https://github.com/hairift/Drive/tree/v0.1.0
 Baca KREDIT.md dan LICENSE untuk sumber aset dan hak distribusi.
 Dibuat dengan RemObjects Pascal Script https://github.com/remobjects/pascalscript

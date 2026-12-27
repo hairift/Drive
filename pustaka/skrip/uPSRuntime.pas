@@ -1,4 +1,4 @@
-{ Diubah untuk RetroDrive: kompatibilitas tipe numerik FPC 3.2.2 }
+{ Diubah untuk Drive: kompatibilitas tipe numerik FPC 3.2.2 }
 unit uPSRuntime;
 {$I PascalScript.inc}
 {

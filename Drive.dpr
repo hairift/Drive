@@ -1,8 +1,9 @@
-program RetroDrive;
+program Drive;
 {$IFDEF FPC}{$mode delphiunicode}{$ENDIF}
 {$APPTYPE GUI}
 {$R lambang.res}
 uses Windows, SysUtils, Math, Classes,
+  Suara in 'mesin\Suara.pas',
   Sarana in 'mesin\Sarana.pas',
   Arsip in 'mesin\Arsip.pas',
   Transmisi in 'mesin\Transmisi.pas',
@@ -65,7 +66,7 @@ begin
     on gagal:Exception do begin
       if uji then begin
         with TStringList.Create do try Add(gagal.Message);SaveToFile('galat.log') finally Free end;
-      end else MessageBoxW(0,PWideChar(gagal.Message),'RetroDrive',MB_ICONERROR);
+      end else MessageBoxW(0,PWideChar(gagal.Message),'Drive',MB_ICONERROR);
       Halt(1);
     end;
   end;

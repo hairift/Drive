@@ -36,6 +36,8 @@ var
   jedaGambar,sampingLama,arahLama:double;
   peringkat:array[1..20] of integer;
   waktu,hitung,kamera,tabrak:integer;
+  dayaBentur,arahBentur:double;
+  kenaPagar:boolean;
   samping,putarKamera:double;
   selesai,lihatBelakang,otomatisUji:boolean;
 procedure bacaJalur;
@@ -153,6 +155,7 @@ procedure simulasi(arah:integer;gas,rem,mundur:boolean);
 var i,j,k,medan:integer; batasJalan,v,kurva,tujuan,beda,lateral,batasAI,tikungan:double;
     mesinOtomatis,akselerasi,pengereman:boolean;
 begin
+  dayaBentur:=0;kenaPagar:=false;
   if selesai then exit;
   if hitung>0 then begin dec(hitung); exit end;
   sebelum:=tim;sampingLama:=samping;arahLama:=putarKamera;
@@ -191,7 +194,10 @@ begin
       -EnsureRange(kurva,-1.0,1.0)*sqr(v/190)*5.5)/detak;
     if abs(sisi)>batasJalan+1.55 then begin
       sisi:=sign(sisi)*(batasJalan+1.55);
-      if (i=0) and (tabrak=0) then begin tabrak:=14;mesin.kecepatan:=mesin.kecepatan*3 div 4 end;
+      if (i=0) and (tabrak=0) then begin
+        kenaPagar:=true;dayaBentur:=min(1.0,abs(v)/180);arahBentur:=sign(sisi);
+        tabrak:=14;mesin.kecepatan:=mesin.kecepatan*3 div 4;
+      end;
     end;
     putar:=putar+v/3.6/detak;
     jarak:=max(-220.0,jarak+v*cos(degToRad(yaw))/3.6/detak);
@@ -206,7 +212,11 @@ begin
     beda:=tim[j].jarak-tim[i].jarak;
     if (abs(beda)<4.5) and (abs(tim[i].sisi-tim[j].sisi)<1.92)
       and (tim[i].finis+tim[j].finis=0) then begin
-      if i=0 then tabrak:=12;
+      if i=0 then begin
+        tabrak:=12;
+        dayaBentur:=min(1.0,0.12+abs(laju(tim[i].mesin)-laju(tim[j].mesin))/100);
+        arahBentur:=(tim[j].sisi-tim[i].sisi)/2;
+      end;
       if beda>=0 then begin
         tim[i].jarak:=tim[j].jarak-4.51;
         tim[i].mesin.kecepatan:=min(tim[i].mesin.kecepatan,tim[j].mesin.kecepatan*9 div 10);

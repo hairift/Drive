@@ -53,7 +53,7 @@ end;
 procedure muatAset;
 var i,j,n,k:integer; v:TVerteks; akhir:int64; a,u,w:double; id:string;
 begin
-  arsipWad:=TFileStream.Create('data/retro.wad',fmOpenRead or fmShareDenyNone);
+  arsipWad:=TFileStream.Create('data/drive.wad',fmOpenRead or fmShareDenyNone);
   try
     arsipWad.ReadBuffer(k,4);
     arsipWad.ReadBuffer(n,4);arsipWad.ReadBuffer(i,4);
