@@ -6,9 +6,9 @@ Berangkat dari posisi ke-20 di Norisring. Cari celah di antara dua baris mobil, 
 
 ## Cuplikan balapan
 
-<video src="https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Cuplikan.mp4" controls width="800"></video>
+[![Cuplikan tiga mobil di lintasan. Klik untuk mengunduh MP4 bersuara.](dokumentasi/Drive.webp)](https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Cuplikan.mp4)
 
-[Unduh cuplikan MP4 dengan suara mesin stereo · 12 detik](https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Cuplikan.mp4)
+[Unduh MP4 dengan suara mesin stereo · 12 detik](https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Cuplikan.mp4)
 
 ## Mulai bermain
 

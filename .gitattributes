@@ -10,3 +10,4 @@
 *.ps1 text eol=crlf
 asal/* -text
 pustaka/skrip/* -text
+*.webp binary
