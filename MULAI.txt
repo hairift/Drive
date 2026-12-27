@@ -1,0 +1,36 @@
+RETRODRIVE 1.0.0
+Balapan arkade untuk PC dan laptop Windows
+
+1. Ekstrak seluruh isi ZIP ke folder yang sama.
+2. Jalankan RetroDrive.exe. Biarkan folder aset di samping program.
+3. Gunakan W/S dan Enter untuk memilih mode. Pilih mobil dengan A/D.
+4. Tekan Enter untuk memilih lintasan, lalu Enter lagi untuk memulai.
+
+W atau panah atas      Gas
+S atau panah bawah     Rem
+A/D atau panah kiri/kanan   Kemudi
+Shift atau spasi       Nitro saat menginjak gas
+Esc                    Kembali atau jeda
+P                      Jeda
+F11                    Beralih layar penuh
+F12                    Simpan gambar BMP
+
+Gunakan A/D di Pengaturan untuk mengubah bahasa, musik, efek suara,
+tingkat kesulitan, atau layar penuh. Tekan Esc untuk kembali.
+Untuk kembali ke bahasa Indonesia, buka pilihan keempat di menu utama
+lalu ubah baris pertama dengan panah kiri atau kanan.
+
+Balap cepat mempertemukan kamu dengan tujuh lawan.
+Kejuaraan terdiri dari empat balapan, dengan 8 poin untuk juara pertama
+hingga 1 poin untuk urutan terakhir. Skor tertinggi adalah 32.
+Uji waktu memberi kamu jalan kosong untuk mengejar rekor.
+
+Lepas tombol nitro agar energinya terisi. Hindari bahu jalan dan kurangi
+gas menjelang tikungan tajam. Coba Embun Si untuk kemudi yang ringan.
+
+Rekor, pengaturan suara, bahasa, tingkat kesulitan, dan tangkapan layar
+tersimpan di %LOCALAPPDATA%\RetroDrive. Buka alamat ini di File Explorer.
+
+Sumber dan bantuan
+https://github.com/hairift/RetroDrive
+Lihat LICENSE dan KREDIT.md untuk ketentuan penggunaan.

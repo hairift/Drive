@@ -1,0 +1,11 @@
+.alat/
+Speed-main/
+*.exe
+*.ppu
+*.o
+*.res
+rilis/
+*.zip
+*.sha256
+*.a
+*.or
