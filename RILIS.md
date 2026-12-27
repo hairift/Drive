@@ -1,29 +1,21 @@
-## RetroDrive 2.0.0 untuk Windows
+## RetroDrive GT 99 untuk Windows
 
-**[Unduh paket lengkap](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Windows.zip)** · [Tonton cuplikan 12 detik tanpa suara](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Cuplikan.mp4)
+Unduh **[RetroDrive-3.0.0-Windows.zip](https://github.com/hairift/RetroDrive/releases/download/v3.0.0/RetroDrive-3.0.0-Windows.zip)**, ekstrak semuanya dan jalankan **RetroDrive.exe**. Folder data serta empat DLL sudah disertakan. Game berjalan luring dengan OpenGL.
 
-Ekstrak ZIP ke folder baru dan jalankan **RetroDrive.exe**. Pertahankan folder `aset` di samping program. Profil pemain versi 1.0 tetap bisa dipakai.
+[Cuplikan permainan 12 detik tanpa suara](https://github.com/hairift/RetroDrive/releases/download/v3.0.0/RetroDrive-3.0.0-Cuplikan.mp4) · [Galeri dan panduan](https://github.com/hairift/RetroDrive/tree/v3.0.0#mulai-bermain) · [Kode sumber lengkap](https://github.com/hairift/RetroDrive/archive/refs/tags/v3.0.0.zip)
 
-![Bara GT saat berpindah jalur](https://raw.githubusercontent.com/hairift/RetroDrive/v2.0.0/dok/kemudi.png)
+### Yang berubah
 
-### Apa yang berubah?
+- Delapan mobil GT TRB1 dari TORCS, tujuh pilihan corak tambahan dan suara mesin yang mengikuti RPM.
+- Delapan sirkuit dengan geometri dari data TUM, mulai dari Norisring sampai Monza.
+- Balapan 20 mobil, latihan sendiri dan kejuaraan delapan seri dengan progres tersimpan.
+- Kamera dekat, jauh dan kap mobil, pandangan belakang serta peta lintasan.
+- Transmisi otomatis atau manual, lima tingkat kesulitan, kontrol yang bisa diganti dan 15 bahasa.
 
-- Jalan, mobil, roda, pagar, gedung, dan pepohonan kini dirender secara 3D dengan OpenGL.
-- Mobil berpindah posisi di layar dan bodinya berputar mengikuti arah kemudi. Kamera mengikuti sebagian gerakan mobil secara bertahap dengan horizon datar.
-- Tekan **C** saat balapan atau jeda untuk beralih antara kamera dekat dan jauh. Pilihan disimpan ketika game ditutup secara normal.
-- Gaya ke luar tikungan dan kecepatan perpindahan jalur berkurang. Jarak deteksi benturan disesuaikan dengan ukuran mobil.
-- Menu dan garasi menampilkan kendaraan 3D. Paket berisi 12 varian dari 4 bentuk bodi karya GGBotNet berlisensi CC0. Ilustrasi AI versi lama sudah dilepas.
+Gunakan panah dan Enter di menu. W untuk gas, S untuk rem, A dan D untuk kemudi. Tekan C untuk mengganti kamera, Tab untuk peta dan Esc untuk jeda. Profil versi 3 tersimpan terpisah di `%LOCALAPPDATA%\RetroDrive\GT99`.
 
-### Cara bermain
+### Verifikasi
 
-Gunakan W/S dan Enter untuk memilih menu. Pilih mobil dan lintasan dengan A/D. Saat balapan, W untuk gas, S untuk rem, dan A/D untuk kemudi. Tahan Shift atau spasi sambil menekan gas untuk nitro. Esc membuka jeda, F11 mengubah layar penuh, dan F12 menyimpan gambar.
+ZIP hasil ekstraksi lulus 190 pemeriksaan otomatis di Windows. Untuk memeriksa unduhan, jalankan `Get-FileHash .\RetroDrive-3.0.0-Windows.zip` di PowerShell dan cocokkan hasilnya dengan [SHA-256](https://github.com/hairift/RetroDrive/releases/download/v3.0.0/RetroDrive-3.0.0-Windows.zip.sha256).
 
-Tersedia balap cepat, kejuaraan, uji waktu, empat lintasan, tiga tingkat kesulitan, dan 15 bahasa.
-
-### Persyaratan dan pengujian
-
-Paket Win32 untuk PC atau laptop Windows 10/11 x86 atau x64, keyboard, dan OpenGL 1.1 dengan dukungan fungsi klasik. Game berjalan luring tanpa perlu memasang compiler.
-
-Paket hasil ekstraksi lulus 89 pemeriksaan otomatis dan uji jendela Windows. Pengujian mencakup 48 kombinasi mobil dan lintasan serta pemeriksaan pandangan kamera di 503 titik. Berkas `.sha256` disediakan untuk memeriksa integritas ZIP.
-
-[Panduan dan galeri](https://github.com/hairift/RetroDrive/blob/v2.0.0/README.md) · [Kredit aset](https://github.com/hairift/RetroDrive/blob/v2.0.0/KREDIT.md) · [Laporkan masalah](https://github.com/hairift/RetroDrive/issues)
+Adaptasi Speed memakai Free Pascal mode DelphiUnicode, OpenGL dan SDL2. Dukungan arsip JCL, editor dan API skrip lengkap Speed belum tersedia. [Catatan teknis](https://github.com/hairift/RetroDrive/blob/v3.0.0/TODO.md) · [Lisensi dan sumber aset](https://github.com/hairift/RetroDrive/blob/v3.0.0/KREDIT.md)

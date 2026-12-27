@@ -1,22 +1,21 @@
-# Daftar kerja RetroDrive
+# Status pengerjaan 3.0.0
 
-## Versi 2.0.0
+- [x] Ganti kode, menu, lintasan dan mobil versi 2 di pohon kerja.
+- [x] Adaptasi perhitungan transmisi, traksi, peringkat dan kejuaraan Speed.
+- [x] Konversi delapan model TORCS, tekstur tim, roda dan foto lingkungan ke PWAD.
+- [x] Muat delapan lintasan CSV, gerakan lateral mobil dan tiga kamera.
+- [x] Tambahkan mode tunggal, latihan, kejuaraan, rekor, profil, pengaturan dan 15 bahasa.
+- [x] Uji input SDL, balapan otomatis di delapan trek, posisi 20 pembalap, transmisi, audio mesin, simpan dan lanjut.
+- [x] Ambil tangkapan layar dan cuplikan dari program. Ekstrak ZIP Windows dan uji ulang.
 
-- [x] Ganti sprite mobil dan jalan datar dengan model serta lintasan OpenGL 3D
-- [x] Pisahkan kemudi, gerakan bodi, roda, dan kamera
-- [x] Sediakan dua jarak kamera dan simpan pilihan
-- [x] Ganti ilustrasi lama dengan model eksternal CC0 dan lingkungan yang digambar melalui kode
-- [x] Uji pandangan di 503 titik serta perbarui galeri dan cuplikan
-- [x] Terbitkan dan verifikasi paket 2.0.0
+## Perbedaan terhadap Speed
 
-## Versi 1.0.0
+| Bagian | RetroDrive 3.0.0 |
+|---|---|
+| Kompilasi | Free Pascal mode DelphiUnicode untuk Win32. Proyek GLSpeed asli menolak FPC. Kompilasi dengan Embarcadero Delphi belum diuji. |
+| Mesin dan level | OpenGL, SDL2, PWAD khusus aset dan jalur CSV. Arsip speedh.jcl tidak tersedia dalam sumber yang dipelajari. Mesin DelphiDoom, BSP, episode JCL dan editor peta asli belum dipindahkan. |
+| Simulasi | Kemudi mengubah sudut dan posisi lateral dengan bantuan mengikuti arah trek. Perilaku lawan dan benturan berbeda dari Speed. |
+| Modifikasi | Pascal Script menangani poin kejuaraan. Konsol menyediakan enam perintah. API skrip lengkap dan mod Speed belum kompatibel. |
+| Aset | Model TRB1 komunitas dan trek dari data TUM. Lingkungan sekitar trek merupakan interpretasi visual. |
 
-- [x] Periksa repo, referensi Speed, dan compiler
-- [x] Riset mobil, perspektif jalan, dan lisensi audio
-- [x] Siapkan ilustrasi, sprite, font, dan musik
-- [x] Buat mesin balap dan lawan
-- [x] Buat garasi, menu, opsi bahasa, dan rekor
-- [x] Uji permainan dan paket Windows
-- [x] Lengkapi panduan, galeri, dan lisensi
-- [x] Hapus referensi Speed lokal
-- [x] Terbitkan kode, About, dan rilis GitHub
+Pengujian otomatis mencakup jalur permainan di Windows pada mesin pengembangan. Kenyamanan kamera, rasa kemudi dan performa pada perangkat lain tetap perlu dinilai saat bermain.

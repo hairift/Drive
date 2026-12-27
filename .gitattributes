@@ -1,8 +1,12 @@
 * text=auto eol=lf
-*.pcm binary
-*.bmp binary
+*.dll binary
 *.png binary
-*.ico binary
 *.ttf binary
 *.rgb binary
-*.rdm binary
+*.wad binary
+*.ico binary
+*.ogg binary
+*.pcm binary
+*.ps1 text eol=crlf
+asal/* -text
+pustaka/skrip/* -text

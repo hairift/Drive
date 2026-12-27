@@ -1,39 +1,34 @@
-RETRODRIVE 2.0.0
-Balapan arkade 3D untuk PC dan laptop Windows
+RETRODRIVE GT 99    /    3.0.0    /    WINDOWS
 
-1. Ekstrak seluruh isi ZIP ke folder baru. Game memerlukan OpenGL 1.1.
-2. Jalankan RetroDrive.exe. Biarkan folder aset di samping program.
-3. Gunakan W/S dan Enter untuk memilih mode. Pilih mobil dengan A/D.
-4. Tekan Enter untuk memilih lintasan, lalu Enter lagi untuk memulai.
+Ekstrak seluruh ZIP ke satu folder. Buka RetroDrive.exe.
+Biarkan folder data dan keempat DLL di sebelah program.
+Game berjalan luring dengan pengandar grafis yang mendukung OpenGL.
 
-W atau panah atas      Gas
-S atau panah bawah     Rem
-A/D atau panah kiri/kanan   Kemudi
-Shift atau spasi       Nitro saat menginjak gas
-Esc                    Kembali atau jeda
-P                      Jeda
-C                      Kamera dekat atau jauh saat balap dan jeda
-F11                    Beralih layar penuh
-F12                    Simpan gambar BMP
+BALAPAN PERTAMA
+Pilih Latihan untuk mencoba lintasan sendiri, atau Balapan tunggal untuk
+menghadapi 19 lawan. Tekan Enter. Pilih mobil dengan panah kiri dan kanan.
+Panah atas dan bawah mengganti tim jika tersedia. Tekan Enter lagi.
+Pilih sirkuit, jumlah putaran, transmisi dan tingkat kesulitan. Sorot
+Mulai dan tekan Enter. Coba transmisi otomatis untuk balapan pertama.
 
-Gunakan A/D di Pengaturan untuk mengubah bahasa, musik, efek suara,
-tingkat kesulitan, atau layar penuh. Tekan Esc untuk kembali.
-Untuk kembali ke bahasa Indonesia, buka pilihan keempat di menu utama
-lalu ubah baris pertama dengan panah kiri atau kanan.
+TOMBOL
+  W / atas       Gas                 S / bawah      Rem
+  A D / panah    Kemudi              R              Mundur saat berhenti
+  E / Q          Naik / turun gigi   C              Ganti kamera
+  Tab            Peta                Spasi          Tahan untuk melihat belakang
+  Esc            Jeda / kembali      Enter          Pilih
+  F11            Layar penuh         F12            Simpan tangkapan layar
 
-Balap cepat mempertemukan kamu dengan tujuh lawan.
-Kejuaraan terdiri dari empat balapan, dengan 8 poin untuk juara pertama
-hingga 1 poin untuk urutan terakhir. Skor tertinggi adalah 32.
-Uji waktu memberi kamu jalan kosong untuk mengejar rekor.
+Untuk tampilan jalan lebih luas, tekan C sekali dari posisi kamera awal.
+Pilih Pengaturan lalu Kontrol untuk mengganti tombol. Pada layar hasil,
+tekan kiri atau kanan untuk berpindah halaman. Kejuaraan disimpan setelah
+setiap seri selesai. Pilih Lanjutkan kejuaraan di menu utama.
 
-Tekan C untuk melihat jalan lebih luas dari kamera jauh.
-Pilihan kamera disimpan saat keluar dari game.
-Lepas tombol nitro agar energinya terisi. Hindari bahu jalan dan kurangi
-gas menjelang tikungan tajam. Coba Embun Si untuk kemudi yang ringan.
+PROFIL
+Ketik %LOCALAPPDATA%\RetroDrive\GT99 di bilah alamat File Explorer.
+Di sana ada profil.ini dan gambar BMP dari F12. Sebelum menyetel ulang,
+tutup game dan ubah nama profil.ini menjadi profil-lama.ini.
 
-Rekor, pengaturan suara, bahasa, tingkat kesulitan, dan tangkapan layar
-tersimpan di %LOCALAPPDATA%\RetroDrive. Buka alamat ini di File Explorer.
-
-Sumber dan bantuan
-https://github.com/hairift/RetroDrive
-Lihat LICENSE dan KREDIT.md untuk ketentuan penggunaan.
+Kode dan panduan lengkap di https://github.com/hairift/RetroDrive/tree/v3.0.0
+Baca KREDIT.md dan LICENSE untuk sumber aset dan hak distribusi.
+Dibuat dengan RemObjects Pascal Script https://github.com/remobjects/pascalscript

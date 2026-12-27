@@ -1,148 +1,114 @@
-# RetroDrive
+# RetroDrive GT 99
 
-![Menu utama RetroDrive dengan mobil sport merah di Teluk Senja](dok/menu.png)
+[Unduh untuk Windows • 3.0.0](https://github.com/hairift/RetroDrive/releases/download/v3.0.0/RetroDrive-3.0.0-Windows.zip) · [Cuplikan 12 detik tanpa suara](https://github.com/hairift/RetroDrive/releases/download/v3.0.0/RetroDrive-3.0.0-Cuplikan.mp4) · [Catatan rilis](RILIS.md)
 
-Balapan arkade 3D bergaya konsol akhir 90-an untuk PC dan laptop Windows. Mulai dari garis belakang, cari celah di antara tujuh lawan, lalu gunakan nitro saat jalan mulai lurus. Pilih satu dari 12 varian mobil dan kejar waktu terbaik di empat lintasan.
+Berangkat dari posisi ke-20 di Norisring. Cari celah di antara dua baris mobil, lepas gas sebelum tikungan pertama, lalu kejar waktu terbaikmu.
 
-**[Unduh RetroDrive untuk Windows](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Windows.zip)** · [Catatan rilis](https://github.com/hairift/RetroDrive/releases/latest) · [Daftar kerja](TODO.md)
-
-**[Lihat cuplikan balapan 12 detik](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Cuplikan.mp4)**
-
-![Bara GT berpindah jalur di Teluk Senja](dok/kemudi.png)
-
-## Perubahan versi 2.0
-
-- Mobil, roda, jalan, pagar, pepohonan, dan bangunan kini dirender dalam ruang 3D dengan OpenGL. Empat bentuk bodi dari GGBotNet menghasilkan 12 varian dengan cat dan spesifikasi berkendara berbeda.
-- Kamera mengikuti sebagian gerak samping mobil secara bertahap. Garis horizon tetap datar. Tekan **C** untuk memilih kamera dekat atau jauh saat balapan. Pilihan tersimpan saat game ditutup secara normal.
-- Kemudi lebih halus dan gaya ke luar tikungan berkurang. Mobil dapat berpindah posisi di layar dan mengubah arah bodi. Menu serta garasi menampilkan model 3D secara langsung.
-- Jika sebelumnya memakai versi 1.0, ekstrak ZIP baru ke folder terpisah. Profil dan rekor lama tetap tersedia. Perubahan kemudi dapat memengaruhi perbandingan waktu dengan versi lama.
+![Start Norisring](dokumentasi/lomba0.png)
 
 ## Mulai bermain
 
-1. Unduh ZIP Windows di atas dan pilih **Ekstrak semua**.
-2. Buka **RetroDrive.exe** di folder hasil ekstraksi. Pertahankan folder `aset` di sampingnya. Game berjalan luring tanpa pemasangan.
-3. Pilih **Balap cepat** dengan Enter. Coba **Embun Si** untuk kemudi ringan atau **Bara GT** untuk perpaduan tenaga dan kendali.
-4. Pilih lintasan, tekan Enter, lalu tahan W saat hitung mundur selesai.
+1. Ekstrak seluruh ZIP Windows dan buka **RetroDrive.exe**. Biarkan folder data dan empat DLL di samping program. Game bisa dimainkan luring.
+2. Pilih **Latihan** untuk menjajal lintasan sendiri, **Balapan tunggal** untuk menghadapi 19 lawan atau **Kejuaraan** untuk mengikuti delapan seri.
+3. Gunakan panah kiri dan kanan di garasi untuk memilih mobil. Panah atas dan bawah mengganti tim pada tujuh model. Tekan Enter.
+4. Atur 2–10 putaran, transmisi dan satu dari lima tingkat kesulitan. Pilih **Mulai**. Untuk melihat lebih banyak jalan di depan, tekan C sekali dari kamera awal.
 
-Paket berupa program Win32 yang ditujukan untuk Windows 10/11 pada komputer x86 atau x64. Gunakan keyboard dan driver grafis yang mendukung OpenGL 1.1 dengan fungsi kompatibilitas klasik. Jika game gagal membaca gambar atau musik, pastikan seluruh isi ZIP sudah diekstrak bersama.
+| Tombol | Fungsi |
+|---|---|
+| W, S, A, D atau panah | Gas, rem, kiri, kanan |
+| R | Mundur dari posisi berhenti |
+| E dan Q | Naik dan turun gigi saat memakai transmisi manual |
+| C, Spasi, Tab | Ganti kamera, tahan untuk melihat belakang, buka peta |
+| Enter, Esc | Pilih, kembali atau jeda |
+| F11, F12 | Ubah layar penuh, simpan gambar BMP |
+
+Tekan kiri atau kanan untuk membaca halaman kedua hasil lomba. **Lanjutkan kejuaraan** muncul di menu utama setelah satu seri selesai selama masih ada seri tersisa. Pengaturan, rekor dan progres tersimpan di `%LOCALAPPDATA%\RetroDrive\GT99\profil.ini`. Gambar F12 masuk ke folder yang sama.
+
+Di **Pengaturan**, ubah nama, kontrol, musik, efek, kamera, resolusi dan bahasa. Tersedia bahasa Indonesia, Inggris, Mandarin sederhana, Jepang, Rusia, Korea, Spanyol, Prancis, Jerman, Portugis, Italia, Turki, Melayu, Belanda dan Polandia.
+
+![Menu utama](dokumentasi/utama.png)
 
 <details>
-<summary><strong>Buka galeri lengkap permainan</strong></summary>
+<summary>Buka galeri lengkap dari dalam game</summary>
 
-### Menu dan garasi
+![Garasi](dokumentasi/garasi.png)
 
-![Menu](dok/menu.png)
-![Garasi dengan 12 pilihan mobil](dok/garasi.png)
-![Pilihan lintasan](dok/lintasan.png)
+![Persiapan](dokumentasi/sirkuit.png)
 
-### Dari start sampai finis
+![Grid](dokumentasi/start.png)
 
-![Hitung mundur](dok/start.png)
-![Teluk Senja](dok/balap0.png)
-![Kamera dekat saat belok](dok/kemudi.png)
-![Kamera jauh pada saat yang sama](dok/jauh.png)
-![Puncak Hijau](dok/balap1.png)
-![Kota Neon](dok/balap2.png)
-![Lembah Bara](dok/balap3.png)
-![Jeda](dok/jeda.png)
-![Hasil balapan](dok/hasil.png)
-![Rekor dari simulasi pengujian](dok/rekor.png)
+![Kamera jauh](dokumentasi/jauh0.png)
 
-### Pengaturan dan contoh aksara
+![Kamera kap](dokumentasi/kap.png)
 
-![Bahasa Indonesia](dok/opsi0.png)
-![Mandarin sederhana](dok/opsi2.png)
-![Bahasa Jepang](dok/opsi3.png)
-![Bahasa Rusia](dok/opsi4.png)
-![Bahasa Korea](dok/opsi5.png)
+![Pandangan belakang](dokumentasi/belakang.png)
 
-Gambar ditangkap dari game dalam pengujian otomatis. Rekor contoh tidak ikut masuk ke profil pemain.
+![Peta](dokumentasi/peta.png)
+
+![Sepang](dokumentasi/putaran1.png)
+
+![Brands Hatch](dokumentasi/putaran2.png)
+
+![Melbourne](dokumentasi/putaran3.png)
+
+![Zandvoort](dokumentasi/putaran4.png)
+
+![Montreal](dokumentasi/putaran5.png)
+
+![Spielberg](dokumentasi/putaran6.png)
+
+![Monza](dokumentasi/putaran7.png)
+
+![Jeda](dokumentasi/jeda.png)
+
+![Hasil](dokumentasi/hasil.png)
+
+![Catatan waktu](dokumentasi/rekor.png)
+
+![Kontrol](dokumentasi/kendali.png)
+
+![Indonesia](dokumentasi/opsi0.png)
+
+![Mandarin](dokumentasi/opsi2.png)
+
+![Jepang](dokumentasi/opsi3.png)
+
+![Rusia](dokumentasi/opsi4.png)
+
+![Korea](dokumentasi/opsi5.png)
 
 </details>
 
-## Mode permainan
+## Mobil dan sirkuit
 
-| Mode | Tujuan |
-| --- | --- |
-| Balap cepat | Pilih satu lintasan dan salip tujuh lawan. |
-| Kejuaraan | Selesaikan empat lintasan berurutan. Posisi pertama memberi 8 poin, posisi terakhir 1 poin. Raih maksimal 32 poin. |
-| Uji waktu | Balapan sendiri untuk memecahkan rekor lintasan. |
+Delapan model balap TRB1 berasal dari TORCS. Beberapa memakai bagian model 360 Modena dan Porsche GT3 RS. Model komunitas ini tidak mewakili replika resmi pabrikan.
 
-Kejuaraan berlangsung dalam satu sesi. Mengulangi balapan dari menu jeda mempertahankan poin dari lintasan sebelumnya. Kembali ke menu utama mengakhiri kejuaraan. Waktu terbaik setiap lintasan dihitung dari semua mode.
+Garis tengah dan lebar jalan mengikuti data Technical University of Munich. Urutan kejuaraan dimulai di Norisring, lalu Sepang, Brands Hatch, Melbourne, Zandvoort, Montreal, Spielberg dan Monza. Pagar, tribun dan lanskap disusun untuk permainan. Pemandangan bisa berbeda dari lokasi asli.
 
-## Kontrol
+## Membangun dari sumber
 
-| Tombol | Fungsi |
-| --- | --- |
-| W/S atau ↑/↓ | Navigasi menu, gas dan rem |
-| A/D atau ←/→ | Kemudi, pilih mobil atau lintasan, ubah pengaturan |
-| Enter | Konfirmasi |
-| Shift atau spasi | Nitro saat gas ditekan |
-| Esc | Kembali, jeda, atau lanjut dari jeda |
-| P | Jeda saat balapan |
-| C | Beralih kamera dekat atau jauh saat balapan dan jeda |
-| F11 | Beralih antara jendela dan layar penuh |
-| F12 | Simpan tangkapan layar BMP |
-
-Lepas tombol nitro untuk mengisi energi. Nitro menambah hingga 65 km/jam. Kurangi laju menjelang tikungan karena mobil terdorong makin jauh ke luar saat melaju kencang. Berpindah aplikasi menjeda balapan.
-
-## Garasi dan lintasan
-
-| Mobil | Maksimum tanpa nitro | Mobil | Maksimum tanpa nitro |
-| --- | ---: | --- | ---: |
-| Bara GT | 268 km/jam | Nila SX | 270 km/jam |
-| Kilat V12 | 286 km/jam | Guntur S | 280 km/jam |
-| Bayu RS | 260 km/jam | Sakura | 250 km/jam |
-| Embun Si | 246 km/jam | Ombak GT | 282 km/jam |
-| Surya R | 274 km/jam | Lebah XR | 254 km/jam |
-| Perak ZX | 264 km/jam | Garuda LM | 290 km/jam |
-
-| Lintasan | Jarak | Suasana |
-| --- | ---: | --- |
-| Teluk Senja | 2,4 km | Pesisir saat matahari terbenam |
-| Puncak Hijau | 2,8 km | Pegunungan tropis |
-| Kota Neon | 3,2 km | Gedung dan lampu kota malam hari |
-| Lembah Bara | 3,6 km | Ngarai merah dan lintasan gurun |
-
-## Bahasa dan penyimpanan
-
-Buka **Pengaturan** di baris keempat menu utama. Gunakan A/D pada baris pertama untuk memilih bahasa. Versi 2.0.0 memuat 15 bahasa, yaitu Indonesia, Inggris, Mandarin sederhana, Jepang, Rusia, Korea, Spanyol, Prancis, Jerman, Portugis, Italia, Turki, Melayu, Belanda, dan Polandia.
-
-Di menu yang sama, atur musik, efek suara, tingkat kesulitan lawan, dan layar penuh. Tekan Esc untuk kembali. Game dibuka dalam jendela pada setiap sesi.
-
-Ketik `%LOCALAPPDATA%\RetroDrive` di bilah alamat File Explorer untuk melihat `profil.ini` dan tangkapan layar. Untuk mencadangkan rekor, salin berkas profil ketika game ditutup.
-
-## Membangun dari kode sumber
-
-Kode ditulis dalam Object Pascal dengan proyek Delphi `RetroDrive.dpr`. Rilis Windows dibangun dan diuji memakai Free Pascal 3.2.2 target i386-win32 dalam mode Delphi Unicode. Kompilasi dengan IDE Embarcadero Delphi belum diuji.
-
-Di PowerShell pada Windows dengan Scoop, jalankan perintah berikut dari akar repo.
+Gunakan Windows dengan OpenGL, PowerShell dan Free Pascal 3.2.2 target i386-win32. Tambahkan direktori fpc.exe dan fpcres.exe ke PATH atau gunakan pemasangan Scoop. DLL dan aset permainan tersedia di repositori.
 
 ```powershell
-scoop install freepascal
 .\bangun.ps1
 .\RetroDrive.exe
 ```
 
-Untuk membangun ZIP, mengujinya dari folder ekstraksi baru, dan menghasilkan checksum SHA-256, jalankan `.\kemas.ps1`. Hasil berada di `rilis`. Pengujian otomatis memakai profil terpisah dalam `.alat\uji` di sebelah program.
+Jalankan `.\kemas.ps1` untuk mengompilasi ulang, mengemas, mengekstrak dan menguji ZIP dalam folder terpisah. Hasilnya ada di keluaran/. Untuk menguji tanpa mengemas, jalankan `Start-Process .\RetroDrive.exe -ArgumentList '--uji' -Wait` lalu periksa uji/hasil.txt. Mode uji memerlukan sesi grafis dan memakai profil terpisah.
 
 | Berkas | Tanggung jawab |
-| --- | --- |
-| `RetroDrive.dpr` | Jendela Windows, keyboard, dan simulasi bertahap 120 Hz |
-| `sumber/Balapan.pas` | Karakter mobil, kemudi, lawan, tabrakan, dan skor |
-| `sumber/Jalan.pas` | Jalur 3D per meter, kamera, pemandangan, dan rambu |
-| `sumber/Mesin3D.pas` | Konteks OpenGL, tekstur, kedalaman, dan transformasi model |
-| `sumber/Kanvas.pas` | Gambar 640 × 360, tipografi, dan tangkapan layar |
-| `sumber/Permainan.pas` | Menu, bahasa, profil, dan perpindahan mode |
-| `sumber/Suara.pas` | Pencampuran audio melalui Windows waveOut |
-| `sumber/Uji.inc` | Simulasi dan pemeriksaan alur permainan |
+|---|---|
+| RetroDrive.dpr | Antrean masukan, simulasi 35 langkah per detik dan interpolasi |
+| mesin/Transmisi.pas dan Perlombaan.pas | Akselerasi, gigi, traksi, kemudi, lawan, tabrakan dan hasil |
+| mesin/Arsip.pas dan Lintasan.pas | PWAD, model, roda, lintasan 3D dan kamera |
+| mesin/Menu.pas dan Panel.pas | Profil, kontrol, menu dan instrumen |
+| mesin/Sarana.pas | SDL, teks, audio dan tangkapan layar |
+| mesin/Skenario.pas dan data/kejuaraan.ps | Fungsi Poin untuk sepuluh posisi teratas |
 
-Uji paket menjalankan 89 pemeriksaan dan satu uji jendela. Pengujian mencakup 48 kombinasi mobil dan lintasan serta pemeriksaan visual otomatis terhadap warna bodi mobil merah di 503 titik pada empat lintasan. Uji ini membantu mendeteksi objek yang menghalangi pandangan. Kenyamanan gerak kamera tetap bergantung pada pemain.
+Saat balapan, tekan tombol aksen grave di bawah Esc pada papan ketik AS, ketik PETA, KAMERA, FPS, ULANG, MENU atau KELUAR lalu tekan Enter. Esc menutup konsol. Untuk mengganti musik balap, letakkan berkas musik MOD di data/pilihan.mod.
 
-Untuk meninjau gerakan per bingkai, jalankan `RetroDrive.exe --cuplikan`. Game menyimpan 360 gambar BMP di `.alat/uji/cuplikan` di sebelah program. Sediakan sekitar 320 MiB. Cuplikan menyimulasikan 12 detik pada 30 bingkai per detik tanpa audio.
+Untuk menyusun ulang data/retro.wad, jalankan `python alat/arsip.py` dari akar proyek dengan Python 3 dan FFmpeg di PATH. Skrip mengunduh foto Poly Haven jika perlu. Untuk memperbarui huruf setelah menyunting data/bahasa.txt, pasang FontTools dan simpan Noto Sans SC, JP dan KR versi variabel dari Google Fonts di bahan/sc.ttf, bahan/jp.ttf dan bahan/kr.ttf. Jalankan `python alat/huruf.py`.
 
-Untuk menambahkan bahasa, buat satu baris UTF-8 di `aset/bahasa.txt` mengikuti urutan 38 kolom pada baris Indonesia. Gunakan karakter `|` sebagai pemisah. Untuk aksara baru, tambahkan font yang sesuai pada `Kanvas.pas` dan perbarui cakupan karakter. Font Asia Timur dalam paket hanya mencakup karakter yang digunakan saat ini.
+## Lisensi dan cakupan
 
-## Lisensi
-
-Kode dan dokumentasi menggunakan [MIT](LICENSE). Lihat [kredit, sumber riset, dan lisensi aset](KREDIT.md) untuk musik CC0, model 3D, tekstur, dan font SIL OFL.
+Adaptasi [Speed](https://github.com/jval1972/Speed) ini memakai [GPL versi 2 atau lebih baru](LICENSE). Dibuat dengan [RemObjects Pascal Script](https://github.com/remobjects/pascalscript). Lihat [kredit dan lisensi tiap aset](KREDIT.md) serta [daftar pekerjaan dan perbedaan dari Speed](TODO.md).
