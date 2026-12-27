@@ -1,27 +1,29 @@
-## RetroDrive 1.0.0 untuk Windows
+## RetroDrive 2.0.0 untuk Windows
 
-**[Unduh game lengkap dalam ZIP](https://github.com/hairift/RetroDrive/releases/download/v1.0.0/RetroDrive-1.0.0-Windows.zip)**
+**[Unduh paket lengkap](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Windows.zip)** · [Tonton cuplikan 12 detik tanpa suara](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Cuplikan.mp4)
 
-Pilih berkas **RetroDrive-1.0.0-Windows.zip** di bagian unduhan. Klik kanan, pilih **Ekstrak semua**, lalu buka **RetroDrive.exe**. Biarkan folder `aset` di sebelah program. Game bisa langsung dimainkan secara luring tanpa memasang compiler.
+Ekstrak ZIP ke folder baru dan jalankan **RetroDrive.exe**. Pertahankan folder `aset` di samping program. Profil pemain versi 1.0 tetap bisa dipakai.
 
-![Balapan di Kota Neon](https://raw.githubusercontent.com/hairift/RetroDrive/v1.0.0/dok/balap2.png)
+![Bara GT saat berpindah jalur](https://raw.githubusercontent.com/hairift/RetroDrive/v2.0.0/dok/kemudi.png)
 
-### Isi rilis perdana
+### Apa yang berubah?
 
-- 12 mobil sport fiktif, 4 lintasan, dan 3 tingkat kesulitan.
-- Balap cepat melawan tujuh mobil, kejuaraan empat seri, dan uji waktu solo.
-- Nitro, tabrakan, perlambatan di bahu jalan, dan rekor lokal.
-- Musik arkade, suara mesin, layar penuh, jeda otomatis, dan tangkapan layar.
-- 15 bahasa dengan bahasa Indonesia sebagai pilihan awal.
+- Jalan, mobil, roda, pagar, gedung, dan pepohonan kini dirender secara 3D dengan OpenGL.
+- Mobil berpindah posisi di layar dan bodinya berputar mengikuti arah kemudi. Kamera mengikuti sebagian gerakan mobil secara bertahap dengan horizon datar.
+- Tekan **C** saat balapan atau jeda untuk beralih antara kamera dekat dan jauh. Pilihan disimpan ketika game ditutup secara normal.
+- Gaya ke luar tikungan dan kecepatan perpindahan jalur berkurang. Jarak deteksi benturan disesuaikan dengan ukuran mobil.
+- Menu dan garasi menampilkan kendaraan 3D. Paket berisi 12 varian dari 4 bentuk bodi karya GGBotNet berlisensi CC0. Ilustrasi AI versi lama sudah dilepas.
 
-### Kontrol singkat
+### Cara bermain
 
-Pilih dengan W/S dan Enter. Gunakan A/D untuk memilih mobil dan lintasan. Saat balapan, tahan W untuk gas, tekan S untuk rem, dan arahkan mobil dengan A/D. Tekan Shift atau spasi sambil menginjak gas untuk memakai nitro. Esc membuka jeda, F11 mengubah layar penuh, dan F12 menyimpan gambar.
+Gunakan W/S dan Enter untuk memilih menu. Pilih mobil dan lintasan dengan A/D. Saat balapan, W untuk gas, S untuk rem, dan A/D untuk kemudi. Tahan Shift atau spasi sambil menekan gas untuk nitro. Esc membuka jeda, F11 mengubah layar penuh, dan F12 menyimpan gambar.
 
-### Paket dan pengujian
+Tersedia balap cepat, kejuaraan, uji waktu, empat lintasan, tiga tingkat kesulitan, dan 15 bahasa.
 
-Program Win32 untuk PC atau laptop Windows 10/11 x86 atau x64 dengan keyboard. Paket menyertakan aset, panduan, kredit, dan lisensi. Berkas pendamping `.sha256` dapat digunakan untuk memeriksa integritas unduhan.
+### Persyaratan dan pengujian
 
-Pengujian otomatis dari hasil ekstraksi mencakup 82 pemeriksaan, termasuk 48 kombinasi mobil dan lintasan, serta uji jendela Windows. Rilis ini dibuat dengan Free Pascal 3.2.2 dalam mode Delphi Unicode.
+Paket Win32 untuk PC atau laptop Windows 10/11 x86 atau x64, keyboard, dan OpenGL 1.1 dengan dukungan fungsi klasik. Game berjalan luring tanpa perlu memasang compiler.
 
-[Panduan dan galeri](https://github.com/hairift/RetroDrive/blob/v1.0.0/README.md) · [Kredit aset](https://github.com/hairift/RetroDrive/blob/v1.0.0/KREDIT.md) · [Laporkan masalah](https://github.com/hairift/RetroDrive/issues)
+Paket hasil ekstraksi lulus 89 pemeriksaan otomatis dan uji jendela Windows. Pengujian mencakup 48 kombinasi mobil dan lintasan serta pemeriksaan pandangan kamera di 503 titik. Berkas `.sha256` disediakan untuk memeriksa integritas ZIP.
+
+[Panduan dan galeri](https://github.com/hairift/RetroDrive/blob/v2.0.0/README.md) · [Kredit aset](https://github.com/hairift/RetroDrive/blob/v2.0.0/KREDIT.md) · [Laporkan masalah](https://github.com/hairift/RetroDrive/issues)

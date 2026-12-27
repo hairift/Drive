@@ -2,9 +2,20 @@
 
 ![Menu utama RetroDrive dengan mobil sport merah di Teluk Senja](dok/menu.png)
 
-Balapan arkade bergaya 90-an untuk PC dan laptop Windows. Mulai dari garis belakang, cari celah di antara tujuh lawan, lalu gunakan nitro saat jalan mulai lurus. Pilih satu dari 12 mobil dan kejar waktu terbaik di empat lintasan.
+Balapan arkade 3D bergaya konsol akhir 90-an untuk PC dan laptop Windows. Mulai dari garis belakang, cari celah di antara tujuh lawan, lalu gunakan nitro saat jalan mulai lurus. Pilih satu dari 12 varian mobil dan kejar waktu terbaik di empat lintasan.
 
-**[Unduh RetroDrive untuk Windows](https://github.com/hairift/RetroDrive/releases/latest/download/RetroDrive-1.0.0-Windows.zip)** · [Catatan rilis](https://github.com/hairift/RetroDrive/releases/latest) · [Daftar kerja](TODO.md)
+**[Unduh RetroDrive untuk Windows](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Windows.zip)** · [Catatan rilis](https://github.com/hairift/RetroDrive/releases/latest) · [Daftar kerja](TODO.md)
+
+**[Lihat cuplikan balapan 12 detik](https://github.com/hairift/RetroDrive/releases/download/v2.0.0/RetroDrive-2.0.0-Cuplikan.mp4)**
+
+![Bara GT berpindah jalur di Teluk Senja](dok/kemudi.png)
+
+## Perubahan versi 2.0
+
+- Mobil, roda, jalan, pagar, pepohonan, dan bangunan kini dirender dalam ruang 3D dengan OpenGL. Empat bentuk bodi dari GGBotNet menghasilkan 12 varian dengan cat dan spesifikasi berkendara berbeda.
+- Kamera mengikuti sebagian gerak samping mobil secara bertahap. Garis horizon tetap datar. Tekan **C** untuk memilih kamera dekat atau jauh saat balapan. Pilihan tersimpan saat game ditutup secara normal.
+- Kemudi lebih halus dan gaya ke luar tikungan berkurang. Mobil dapat berpindah posisi di layar dan mengubah arah bodi. Menu serta garasi menampilkan model 3D secara langsung.
+- Jika sebelumnya memakai versi 1.0, ekstrak ZIP baru ke folder terpisah. Profil dan rekor lama tetap tersedia. Perubahan kemudi dapat memengaruhi perbandingan waktu dengan versi lama.
 
 ## Mulai bermain
 
@@ -13,7 +24,7 @@ Balapan arkade bergaya 90-an untuk PC dan laptop Windows. Mulai dari garis belak
 3. Pilih **Balap cepat** dengan Enter. Coba **Embun Si** untuk kemudi ringan atau **Bara GT** untuk perpaduan tenaga dan kendali.
 4. Pilih lintasan, tekan Enter, lalu tahan W saat hitung mundur selesai.
 
-Paket berupa program Win32 yang ditujukan untuk Windows 10/11 pada komputer x86 atau x64. Gunakan keyboard. Jika game gagal membaca gambar atau musik, pastikan seluruh isi ZIP sudah diekstrak bersama.
+Paket berupa program Win32 yang ditujukan untuk Windows 10/11 pada komputer x86 atau x64. Gunakan keyboard dan driver grafis yang mendukung OpenGL 1.1 dengan fungsi kompatibilitas klasik. Jika game gagal membaca gambar atau musik, pastikan seluruh isi ZIP sudah diekstrak bersama.
 
 <details>
 <summary><strong>Buka galeri lengkap permainan</strong></summary>
@@ -28,6 +39,8 @@ Paket berupa program Win32 yang ditujukan untuk Windows 10/11 pada komputer x86 
 
 ![Hitung mundur](dok/start.png)
 ![Teluk Senja](dok/balap0.png)
+![Kamera dekat saat belok](dok/kemudi.png)
+![Kamera jauh pada saat yang sama](dok/jauh.png)
 ![Puncak Hijau](dok/balap1.png)
 ![Kota Neon](dok/balap2.png)
 ![Lembah Bara](dok/balap3.png)
@@ -67,6 +80,7 @@ Kejuaraan berlangsung dalam satu sesi. Mengulangi balapan dari menu jeda mempert
 | Shift atau spasi | Nitro saat gas ditekan |
 | Esc | Kembali, jeda, atau lanjut dari jeda |
 | P | Jeda saat balapan |
+| C | Beralih kamera dekat atau jauh saat balapan dan jeda |
 | F11 | Beralih antara jendela dan layar penuh |
 | F12 | Simpan tangkapan layar BMP |
 
@@ -92,7 +106,7 @@ Lepas tombol nitro untuk mengisi energi. Nitro menambah hingga 65 km/jam. Kurang
 
 ## Bahasa dan penyimpanan
 
-Buka **Pengaturan** di baris keempat menu utama. Gunakan A/D pada baris pertama untuk memilih bahasa. Versi 1.0.0 memuat 15 bahasa, yaitu Indonesia, Inggris, Mandarin sederhana, Jepang, Rusia, Korea, Spanyol, Prancis, Jerman, Portugis, Italia, Turki, Melayu, Belanda, dan Polandia.
+Buka **Pengaturan** di baris keempat menu utama. Gunakan A/D pada baris pertama untuk memilih bahasa. Versi 2.0.0 memuat 15 bahasa, yaitu Indonesia, Inggris, Mandarin sederhana, Jepang, Rusia, Korea, Spanyol, Prancis, Jerman, Portugis, Italia, Turki, Melayu, Belanda, dan Polandia.
 
 Di menu yang sama, atur musik, efek suara, tingkat kesulitan lawan, dan layar penuh. Tekan Esc untuk kembali. Game dibuka dalam jendela pada setiap sesi.
 
@@ -116,14 +130,19 @@ Untuk membangun ZIP, mengujinya dari folder ekstraksi baru, dan menghasilkan che
 | --- | --- |
 | `RetroDrive.dpr` | Jendela Windows, keyboard, dan simulasi bertahap 120 Hz |
 | `sumber/Balapan.pas` | Karakter mobil, kemudi, lawan, tabrakan, dan skor |
-| `sumber/Jalan.pas` | Proyeksi pseudo-3D dan penempatan sprite |
+| `sumber/Jalan.pas` | Jalur 3D per meter, kamera, pemandangan, dan rambu |
+| `sumber/Mesin3D.pas` | Konteks OpenGL, tekstur, kedalaman, dan transformasi model |
 | `sumber/Kanvas.pas` | Gambar 640 × 360, tipografi, dan tangkapan layar |
 | `sumber/Permainan.pas` | Menu, bahasa, profil, dan perpindahan mode |
 | `sumber/Suara.pas` | Pencampuran audio melalui Windows waveOut |
 | `sumber/Uji.inc` | Simulasi dan pemeriksaan alur permainan |
 
+Uji paket menjalankan 89 pemeriksaan dan satu uji jendela. Pengujian mencakup 48 kombinasi mobil dan lintasan serta pemeriksaan visual otomatis terhadap warna bodi mobil merah di 503 titik pada empat lintasan. Uji ini membantu mendeteksi objek yang menghalangi pandangan. Kenyamanan gerak kamera tetap bergantung pada pemain.
+
+Untuk meninjau gerakan per bingkai, jalankan `RetroDrive.exe --cuplikan`. Game menyimpan 360 gambar BMP di `.alat/uji/cuplikan` di sebelah program. Sediakan sekitar 320 MiB. Cuplikan menyimulasikan 12 detik pada 30 bingkai per detik tanpa audio.
+
 Untuk menambahkan bahasa, buat satu baris UTF-8 di `aset/bahasa.txt` mengikuti urutan 38 kolom pada baris Indonesia. Gunakan karakter `|` sebagai pemisah. Untuk aksara baru, tambahkan font yang sesuai pada `Kanvas.pas` dan perbarui cakupan karakter. Font Asia Timur dalam paket hanya mencakup karakter yang digunakan saat ini.
 
 ## Lisensi
 
-Kode dan dokumentasi menggunakan [MIT](LICENSE). Lihat [kredit, sumber riset, dan lisensi aset](KREDIT.md) untuk musik CC0, sprite pohon, ilustrasi, dan font SIL OFL.
+Kode dan dokumentasi menggunakan [MIT](LICENSE). Lihat [kredit, sumber riset, dan lisensi aset](KREDIT.md) untuk musik CC0, model 3D, tekstur, dan font SIL OFL.

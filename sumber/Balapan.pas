@@ -19,6 +19,8 @@ var
   mobil, lintasan, kesulitan, jenis, peringkat, poin: integer;
   jarak, posisi, kecepatan, waktu, turbo, kebal, setir, hitung: double;
   lawan: array[1..7] of TPesaing;
+  kamera,hadap:double;
+  mengerem:boolean;
   melesat, benturan, selesai: boolean;
 function belokan(meter:double):double;
 procedure mulai;
@@ -35,6 +37,7 @@ end;
 procedure mulai;
 var i:integer;
 begin
+  kamera:=0; hadap:=0; mengerem:=false;
   jarak:=0; posisi:=0; kecepatan:=0; waktu:=0; turbo:=100;
   kebal:=0; setir:=0; hitung:=3; selesai:=false; melesat:=false; benturan:=false;
   peringkat:=8;
@@ -61,6 +64,7 @@ begin
     turbo:=max(0.0,turbo-22*detik);
     target:=target+65;
   end else if not nitro then turbo:=min(100.0,turbo+3.5*detik);
+  mengerem:=rem;
   if rem then kecepatan:=kecepatan-124*detik
   else if gas then begin
     if kecepatan<target then
@@ -71,10 +75,13 @@ begin
   if (abs(posisi)>1) and (kecepatan>70) then kecepatan:=kecepatan-138*detik;
   kecepatan:=max(0.0,kecepatan);
   // Gaya ke luar tikungan meningkat sebanding kuadrat kecepatan.
-  setir:=setir+(arah-setir)*min(1.0,12*detik);
-  posisi:=posisi+detik*(setir*(1.24+kendali[mobil]/120)*min(1.0,kecepatan/45)
-    -lengkung*sqr(kecepatan/245)*1.15);
-  posisi:=EnsureRange(posisi,-1.24,1.24);
+  setir:=setir+(arah-setir)*min(1.0,9*detik);
+  posisi:=posisi+detik*(setir*(0.92+kendali[mobil]/145)*min(1.0,kecepatan/45)
+    -lengkung*sqr(kecepatan/245)*0.61);
+  posisi:=EnsureRange(posisi,-1.12,1.12);
+  // Kamera mengejar sebagian perpindahan mobil tanpa ikut mengayun atau miring.
+  kamera:=kamera+(posisi*0.63-kamera)*min(1.0,6*detik);
+  hadap:=hadap+(setir*min(1.0,kecepatan/36)*20-hadap)*min(1.0,10*detik);
   jarak:=jarak+kecepatan*detik/3.6;
   peringkat:=1;
   if jenis<>2 then for i:=1 to 7 do begin
@@ -84,7 +91,7 @@ begin
     lawan[i].sisi:=((i mod 3)-1)*0.61+sin(waktu*0.9+i)*0.13;
     selisih:=lawan[i].meter-jarak;
     if selisih>0 then inc(peringkat);
-    if (selisih>0) and (selisih<3.7) and (abs(posisi-lawan[i].sisi)<0.32)
+    if (selisih>0) and (selisih<4.95) and (abs(posisi-lawan[i].sisi)<0.355)
        and (kecepatan>lawan[i].laju) and (kebal<=0) then begin
       kecepatan:=lawan[i].laju*0.79; kebal:=1.25; benturan:=true;
     end;

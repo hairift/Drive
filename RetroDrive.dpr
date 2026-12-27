@@ -4,7 +4,7 @@ program RetroDrive;
 {$R ikon.res}
 uses Windows, SysUtils, Math, MMSystem,
   Balapan in 'sumber\Balapan.pas', Kanvas in 'sumber\Kanvas.pas',
-  Jalan in 'sumber\Jalan.pas', Suara in 'sumber\Suara.pas',
+  Mesin3D in 'sumber\Mesin3D.pas', Jalan in 'sumber\Jalan.pas', Suara in 'sumber\Suara.pas',
   Permainan in 'sumber\Permainan.pas';
 
 var
@@ -117,10 +117,12 @@ end;
 begin
   SetCurrentDir(ExtractFilePath(ParamStr(0)));
   try
-    siapkan; buka; bukaAudio;
+    siapkan; buka3D; buka; bukaAudio;
     try
-      if ParamStr(1)='--uji' then uji else main;
-    finally tutupAudio; tutup end;
+      if ParamStr(1)='--uji' then uji
+      else if ParamStr(1)='--cuplikan' then cuplikan
+      else main;
+    finally tutupAudio; tutup3D; tutup end;
   except
     on masalah:Exception do begin
       if ParamStr(1)='' then MessageBoxW(0,PWideChar(masalah.Message),'RetroDrive',MB_ICONERROR);

@@ -4,3 +4,5 @@
 *.png binary
 *.ico binary
 *.ttf binary
+*.rgb binary
+*.rdm binary

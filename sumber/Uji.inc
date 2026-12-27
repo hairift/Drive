@@ -1,5 +1,5 @@
 procedure uji;
-var i,j,k,arah:integer; catat:TextFile;
+var i,j,k,arah,x,y,merahMobil:integer; terlihat:boolean; catat:TextFile;
   procedure cek(benar:boolean; const nama:string);
   begin
     WriteLn(catat,nama,' ',benar); Flush(catat);
@@ -61,6 +61,47 @@ begin
     end;
     cek(abs(kecepatan-batas[i])<0.01,'Batas biasa '+namaMobil[i]);
   end;
+  jenis:=2; mobil:=0; lintasan:=0; mulai; halaman:=lomba;
+  hitung:=0; kecepatan:=160; waktu:=1;
+  for i:=1 to 59 do langkah(1/120,1,true,false,false);
+  cek((posisi>0.5) and (kamera<posisi) and (hadap>10),'Gerak ke kanan dan jeda kamera');
+  ambil('kemudi'); tombol(67);
+  cek(kameraJauh,'Kamera jauh'); ambil('jauh'); tombol(67);
+  for i:=1 to 150 do langkah(1/120,-1,true,false,false);
+  cek((posisi< -0.45) and (hadap< -10),'Gerak ke kiri');
+  for j:=0 to 3 do begin
+    lintasan:=j; mulai; hitung:=0; terlihat:=true;
+    for k:=0 to panjang[j] div 24 do begin
+      jarak:=k*24; arena; merahMobil:=0;
+      for y:=185 to 265 do for x:=270 to 370 do
+        if ((layar^[y,x] shr 16) and 255>155) and
+           ((layar^[y,x] shr 8) and 255<55) then inc(merahMobil);
+      if merahMobil<250 then terlihat:=false;
+    end;
+    cek(terlihat,'Mobil terlihat sepanjang '+rute[j]);
+  end;
   putar(true,180,true);
   CloseFile(catat);
+end;
+
+procedure cuplikan;
+var i,j,arah:integer; tujuan:double;
+begin
+  bahasa:=0; jenis:=0; lintasan:=0; mobil:=0; kesulitan:=1;
+  halaman:=lomba; mulai; hitung:=0;
+  ForceDirectories(folder+'cuplikan');
+  for i:=0 to 359 do begin
+    for j:=1 to 4 do begin
+      tujuan:=0;
+      if (i>110) and (i<179) then tujuan:=-0.62;
+      if (i>=179) and (i<249) then tujuan:=0.36;
+      if (i>=249) and (i<307) then tujuan:=0.84;
+      arah:=0;
+      if posisi<tujuan-0.105 then arah:=1;
+      if posisi>tujuan+0.105 then arah:=-1;
+      langkah(1/120,arah,true,false,(i>=155) and (i<246));
+    end;
+    gambar;
+    foto(folder+'cuplikan\'+Format('%.4d',[i])+'.bmp');
+  end;
 end;

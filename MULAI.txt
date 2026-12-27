@@ -1,7 +1,7 @@
-RETRODRIVE 1.0.0
-Balapan arkade untuk PC dan laptop Windows
+RETRODRIVE 2.0.0
+Balapan arkade 3D untuk PC dan laptop Windows
 
-1. Ekstrak seluruh isi ZIP ke folder yang sama.
+1. Ekstrak seluruh isi ZIP ke folder baru. Game memerlukan OpenGL 1.1.
 2. Jalankan RetroDrive.exe. Biarkan folder aset di samping program.
 3. Gunakan W/S dan Enter untuk memilih mode. Pilih mobil dengan A/D.
 4. Tekan Enter untuk memilih lintasan, lalu Enter lagi untuk memulai.
@@ -12,6 +12,7 @@ A/D atau panah kiri/kanan   Kemudi
 Shift atau spasi       Nitro saat menginjak gas
 Esc                    Kembali atau jeda
 P                      Jeda
+C                      Kamera dekat atau jauh saat balap dan jeda
 F11                    Beralih layar penuh
 F12                    Simpan gambar BMP
 
@@ -25,6 +26,8 @@ Kejuaraan terdiri dari empat balapan, dengan 8 poin untuk juara pertama
 hingga 1 poin untuk urutan terakhir. Skor tertinggi adalah 32.
 Uji waktu memberi kamu jalan kosong untuk mengejar rekor.
 
+Tekan C untuk melihat jalan lebih luas dari kamera jauh.
+Pilihan kamera disimpan saat keluar dari game.
 Lepas tombol nitro agar energinya terisi. Hindari bahu jalan dan kurangi
 gas menjelang tikungan tajam. Coba Embun Si untuk kemudi yang ringan.
 
