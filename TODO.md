@@ -8,4 +8,4 @@
 - [x] Uji permainan dan paket Windows
 - [x] Lengkapi panduan, galeri, dan lisensi
 - [x] Hapus referensi Speed lokal
-- [ ] Terbitkan kode, About, dan rilis GitHub
+- [x] Terbitkan kode, About, dan rilis GitHub
