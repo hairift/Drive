@@ -7,7 +7,7 @@
 - [x] Sediakan dua jarak kamera dan simpan pilihan
 - [x] Ganti ilustrasi lama dengan model eksternal CC0 dan lingkungan yang digambar melalui kode
 - [x] Uji pandangan di 503 titik serta perbarui galeri dan cuplikan
-- [ ] Terbitkan dan verifikasi paket 2.0.0
+- [x] Terbitkan dan verifikasi paket 2.0.0
 
 ## Versi 1.0.0
 
