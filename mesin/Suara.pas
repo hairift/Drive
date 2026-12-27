@@ -3,7 +3,7 @@ unit Suara;
 interface
 uses SysUtils, Classes, Windows, Math, Perlombaan, Transmisi;
 type
-  TSumber=(motor,pesaing,tribun,ban,bentur,pagar,gigi);
+  TSumber=(motor,datarEnam,empatSilinder,sepuluhSilinder,delapanSilinder,pesaing,tribun,ban,bentur,pagar,gigi);
 var
   efek:integer;
 procedure muatSuara;
@@ -27,7 +27,7 @@ var
   isyarat,nada,sisaNada,jedaBentur:integer;
 
 procedure muatSuara;
-const nama:array[TSumber] of string=('mesin','lawan','tribun','ban','bentur','pagar','gigi');
+const nama:array[TSumber] of string=('f360','porsche_engine','lotus','viper_long','clkdtmb2','lawan','tribun','ban','bentur','pagar','gigi');
 var s:TSumber;
 begin
   for s:=low(TSumber) to high(TSumber) do
@@ -64,20 +64,27 @@ begin
 end;
 
 procedure suaraLomba(gas,rem:boolean);
-var i,dekat,rpm:integer; v,d,jarakMin,arah,beban,derit,jarakTribun,ramai:double;
+const
+  { Nomor model mengikuti bagian Sound pada XML car1-trb1 sampai car8-trb1. }
+  mesinModel:array[1..8] of TSumber=(motor,datarEnam,empatSilinder,motor,
+    sepuluhSilinder,delapanSilinder,motor,delapanSilinder);
+  nadaDasar:array[motor..delapanSilinder] of double=(1.06,0.92,0.78,0.96,0.91);
+var sumber:TSumber; i,dekat,rpm:integer; v,d,jarakMin,arah,beban,derit,jarakTribun,ramai:double;
 begin
   v:=abs(laju(tim[0].mesin));
   rpm:=max(950,tim[0].mesin.rpm);
   if gas and (hitung>0) then rpm:=4200+round(950*sin(hitung*0.24));
   beban:=ord(gas and (tim[0].mesin.jeda=0) and not rem);
-  kirim(motor,0.12+0.078*beban+0.025*rpm/puncak,
-    (0.42+rpm/8100)*(0.94+aturan.mobil*0.017),0);
+  sumber:=mesinModel[urutan[aturan.mobil]];
+  { Pertahankan nada dasar saat langsam dan turunkan beban ketika kopling terbuka. }
+  kirim(sumber,0.178+0.113*beban+0.032*rpm/puncak,
+    (0.60+rpm/11600)*nadaDasar[sumber],0);
 
   { Titik nol lintasan berada di tengah deretan tribun. }
   d:=putaran(tim[0].jarak);
   jarakTribun:=min(d,panjang-d)/peta[aturan.seri].langkah;
   ramai:=EnsureRange((48-jarakTribun)/22,0.0,1.0);
-  kirim(tribun,0.018+ramai*(0.26+0.14*ord(hitung>0)),1,0.12*sin(d/65));
+  kirim(tribun,0.012+ramai*(0.17+0.07*ord(hitung>0)),1,0.12*sin(d/65));
 
   dekat:=0;jarakMin:=46;
   for i:=1 to aturan.jumlah-1 do begin
@@ -86,9 +93,9 @@ begin
     if d<jarakMin then begin dekat:=i;jarakMin:=d end;
   end;
   arah:=(tim[dekat].sisi-tim[0].sisi)/5;
-  kirim(pesaing,0.115*sqr(1-jarakMin/46),0.55+tim[dekat].mesin.rpm/8800,arah);
+  kirim(pesaing,0.085*sqr(1-jarakMin/46),0.55+tim[dekat].mesin.rpm/8800,arah);
   derit:=max(abs(tim[0].mesin.selip)/9,ord(rem)*0.72);
-  kirim(ban,0.24*EnsureRange((derit-0.22)*v/125,0.0,1.0),0.82+v/800,0);
+  kirim(ban,0.18*EnsureRange((derit-0.22)*v/125,0.0,1.0),0.82+v/800,0);
   if (hitung=0) and (waktu>0) and (tim[0].mesin.gigi<>sebelum[0].mesin.gigi) then
     kirim(gigi,0.25,1.25,0);
   if jedaBentur>0 then dec(jedaBentur);

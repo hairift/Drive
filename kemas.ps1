@@ -1,7 +1,7 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 & ./bangun.ps1
-$nama='Drive-0.1.0-Windows.zip'
+$nama='Drive-0.1.1-Windows.zip'
 $zip=Join-Path "$PSScriptRoot/keluaran" $nama
 $uji=Join-Path "$PSScriptRoot/keluaran" ("Uji paket "+[guid]::NewGuid())
 $isi=@('Drive.exe','data','pustaka/*.dll','MULAI.txt','KREDIT.md','LICENSE',
@@ -15,7 +15,7 @@ if ($proses.ExitCode -ne 0) {
     throw 'Uji paket gagal'
 }
 $hasil=Get-Content "$uji/uji/hasil.txt" -Tail 1
-if ($hasil -ne '200 pemeriksaan berhasil') { throw $hasil }
+if ($hasil -ne '212 pemeriksaan berhasil') { throw $hasil }
 $nilai=(Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
 "$nilai  $nama" | Set-Content -Encoding ascii "$zip.sha256"
 Write-Output $hasil,$nilai,$uji

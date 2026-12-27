@@ -64,7 +64,7 @@ begin
   kotak(0,544,800,56,arang);kotak(0,541,800,3,jingga);
   bendera(33,559,8,6);
   tulis(104,570,22,'ENTER   '+kata(29),kuning);
-  tulis(765,570,21,aturan.nama+'   /   0.1.0',perak,2);
+  tulis(765,570,21,aturan.nama+'   /   0.1.1',perak,2);
 end;
 
 procedure garasiGT;

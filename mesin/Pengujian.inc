@@ -5,6 +5,26 @@ var i,j,k,banyak:integer; sumber:TSumber; laporan:TStringList; acara:TAcara;
     if not benar then raise Exception.Create('Gagal: '+pesan);
     inc(banyak);laporan.Add('Lulus  '+pesan);
   end;
+  procedure ujiMotor;
+  var mobil,i,lama:integer; isi:array[0..8191] of SmallInt; energi:int64;
+  begin
+    lama:=efek;efek:=8;aturan.mode:=2;aturan.seri:=0;
+    for mobil:=0 to 7 do begin
+      aturan.mobil:=mobil;siapkanGrid(true);hitung:=0;
+      tim[0].jarak:=panjang/2;tim[0].mesin.rpm:=6200;
+      suaraLomba(true,false);
+      FillChar(isi,sizeof(isi),0);campur(nil,@isi[0],sizeof(isi));
+      energi:=0;
+      for i:=4096 to high(isi) do inc(energi,int64(isi[i])*isi[i]);
+      cek((energi>4096*700*700) and (energi<int64(4096)*5000*5000),
+        'Tingkat suara mesin '+nama[mobil]);
+      hening;
+      for i:=1 to 3 do begin
+        FillChar(isi,sizeof(isi),0);campur(nil,@isi[0],sizeof(isi));
+      end;
+    end;
+    efek:=lama;aturan.mobil:=0;aturan.mode:=1;
+  end;
   procedure tangkap(const nama:string);
   begin gambar; foto(direktori+nama+'.bmp'); SDL_GL_SwapWindow(jendela) end;
 begin
@@ -13,6 +33,7 @@ begin
     banyak:=0; RandSeed:=1999;
     for sumber:=motor to gigi do
       cek(ujiSuara(sumber),'Kanal stereo '+IntToStr(ord(sumber)+1));
+    ujiMotor;
     bahasa:=3;cek(ord(kata(0)[1])=$65E5,'Unicode Jepang');
     bahasa:=2;cek(ord(kata(0)[1])=$7B80,'Unicode Mandarin');
     bahasa:=4;cek(ord(kata(0)[1])=$0420,'Unicode Rusia');

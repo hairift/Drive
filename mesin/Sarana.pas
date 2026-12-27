@@ -87,7 +87,8 @@ const jalur:array[0..1] of AnsiString=('data/paddock.ogg','data/lintasan.ogg');
 var nama:AnsiString;
 begin
   if not siap then exit;
-  if uji then Mix_VolumeMusic(0) else Mix_VolumeMusic(musik*6);
+  if uji then Mix_VolumeMusic(0) else if n=1 then Mix_VolumeMusic(musik*4)
+  else Mix_VolumeMusic(musik*6);
   if n=kanal then exit;
   Mix_HaltMusic;
   if trek<>nil then Mix_FreeMusic(trek);

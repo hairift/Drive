@@ -1,10 +1,14 @@
 # Drive
 
-[Unduh untuk Windows • 0.1.0](https://github.com/hairift/Drive/releases/download/v0.1.0/Drive-0.1.0-Windows.zip) · [Cuplikan 12 detik dengan audio stereo](https://github.com/hairift/Drive/releases/download/v0.1.0/Drive-0.1.0-Cuplikan.mp4) · [Catatan rilis](RILIS.md)
+[Unduh untuk Windows • 0.1.1](https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Windows.zip) · [Catatan rilis](RILIS.md)
 
 Berangkat dari posisi ke-20 di Norisring. Cari celah di antara dua baris mobil, lepas gas sebelum tikungan pertama, lalu kejar waktu terbaikmu.
 
-![Start Norisring](dokumentasi/lomba0.png)
+## Cuplikan balapan
+
+<video src="https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Cuplikan.mp4" controls width="800"></video>
+
+[Unduh cuplikan MP4 dengan suara mesin stereo · 12 detik](https://github.com/hairift/Drive/releases/download/v0.1.1/Drive-0.1.1-Cuplikan.mp4)
 
 ## Mulai bermain
 
@@ -87,7 +91,7 @@ Garis tengah dan lebar jalan mengikuti data Technical University of Munich. Urut
 
 ## Suara di lintasan
 
-Coba tahan gas saat hitung mundur, lalu dengarkan perubahan RPM ketika naik gigi. Suara lawan terdekat bergeser dari kiri ke kanan sesuai posisinya. Sorakan menguat saat melewati tribun di sekitar garis start. Rem keras atau belokan tajam pada kecepatan tinggi memicu bunyi ban. Benturan pagar menambahkan dentang logam.
+Delapan mobil memakai lima rekaman mesin sesuai model TORCS. Coba tahan gas saat hitung mundur, lalu dengarkan perubahan RPM ketika naik gigi. Suara lawan terdekat bergeser dari kiri ke kanan sesuai posisinya. Sorakan menguat saat melewati tribun di sekitar garis start. Rem keras atau belokan tajam pada kecepatan tinggi memicu bunyi ban. Benturan pagar menambahkan dentang logam.
 
 Untuk mendengar efek lebih jelas, buka **Pengaturan** dan turunkan **Musik**. Pengaturan **Efek suara** mengendalikan seluruh suara balapan. Saat pertama dibuka, Drive menyalin profil GT 99 lama jika tersedia dan belum ada profil Drive.
 
@@ -111,10 +115,12 @@ Jalankan `.\kemas.ps1` untuk mengompilasi ulang, mengemas, mengekstrak dan mengu
 | mesin/Arsip.pas dan Lintasan.pas | PWAD, model, roda, lintasan 3D dan kamera |
 | mesin/Menu.pas dan Panel.pas | Profil, kontrol, menu dan instrumen |
 | mesin/Sarana.pas | SDL, teks, musik dan tangkapan layar |
-| mesin/Suara.pas | Pemutaran tujuh sampel PCM, volume dinamis dan arah suara stereo |
+| mesin/Suara.pas | Pemutaran sebelas sampel PCM, volume dinamis dan arah suara stereo |
 | mesin/Skenario.pas dan data/kejuaraan.ps | Fungsi Poin untuk sepuluh posisi teratas |
 
 Saat balapan, tekan tombol aksen grave di bawah Esc pada papan ketik AS, ketik PETA, KAMERA, FPS, ULANG, MENU atau KELUAR lalu tekan Enter. Esc menutup konsol. Untuk mengganti musik balap, letakkan berkas musik MOD di data/pilihan.mod.
+
+Jalankan `python alat/mesin.py` untuk mengolah ulang lima berkas WAV di asal/ menjadi sampel mesin. Skrip memerlukan Python 3 dan FFmpeg.
 
 Untuk menyusun ulang data/drive.wad, jalankan `python alat/arsip.py` dari akar proyek dengan Python 3 dan FFmpeg di PATH. Skrip mengunduh foto Poly Haven jika perlu. Untuk memperbarui huruf setelah menyunting data/bahasa.txt, pasang FontTools dan simpan Noto Sans SC, JP dan KR versi variabel dari Google Fonts di bahan/sc.ttf, bahan/jp.ttf dan bahan/kr.ttf. Jalankan `python alat/huruf.py`.
 
